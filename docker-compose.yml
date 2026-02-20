@@ -1,5 +1,6 @@
 services:
   db:
+    # PostgreSQL для приложения
     image: postgres:16
     environment:
       POSTGRES_DB: eft
@@ -7,3 +8,17 @@ services:
       POSTGRES_PASSWORD: eft
     ports:
       - "5432:5432"
+
+  app:
+    # Сборка и запуск Spring Boot приложения из Dockerfile
+    build: .
+    depends_on:
+      - db
+    environment:
+      # Внутри docker-сети БД доступна по имени сервиса "db"
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/eft
+      SPRING_DATASOURCE_USERNAME: eft
+      SPRING_DATASOURCE_PASSWORD: eft
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+    ports:
+      - "8080:8080"
