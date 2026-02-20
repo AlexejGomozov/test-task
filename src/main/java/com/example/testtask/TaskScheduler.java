@@ -3,7 +3,7 @@ package com.example.testtask;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
-@Component
+@Component("taskQueueScheduler") // чтобы не конфликтовать с встроенным bean 'taskScheduler'
 public class TaskScheduler {  
 
     private final TaskProcessor processor;
