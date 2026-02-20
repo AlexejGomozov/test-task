@@ -1,0 +1,9 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: eft
+      POSTGRES_USER: eft
+      POSTGRES_PASSWORD: eft
+    ports:
+      - "5432:5432"
